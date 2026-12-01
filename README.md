@@ -109,31 +109,6 @@ Vscode                   0 lines             ░░░░░░░░░░░�
  Last Updated on 01/11/2026 19:38:04 UTC
 <!--END_SECTION:waka-->
 
-<!--SPORTS:START-->
-## 🏃 Sports & Fitness
-
-**All Time (2022–2026)**:
-```
-🏃 Running        0km ░░░░░░░░░░░░░░░░░░░░     0%
-🚴 Cycling        0km ░░░░░░░░░░░░░░░░░░░░     0%
-🏊 Swimming       0km ░░░░░░░░░░░░░░░░░░░░     0%
-💪 Strength        0h ░░░░░░░░░░░░░░░░░░░░     0%
-```
-
-![2026 Training Heatmap](https://raw.githubusercontent.com/Denszh/Denszh/main/assets/training-2026.svg?v=202609010927)
-
-**This Week's Workouts** (08/26–09/01):
-```
-No workouts
-```
-
-**This Week's Sleep**:
-```
-No data
-```
-
-<!--SPORTS:END-->
-
 Contact me📱:
 ---
 📮Mail:denszhi@gmail.com
