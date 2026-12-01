@@ -46,6 +46,7 @@ if [ -f "$LAST_SUM" ] && [ "$(cat "$LAST_SUM")" = "$SUM" ]; then
 fi
 echo "$SUM" > "$LAST_SUM"
 log "token 数据有变化，刷新图片版本参数"
+cd "$REPO"
 
 # 3. 更新 README 里统计图的版本参数（URL 变化 → camo 重新抓取）
 export REPO
