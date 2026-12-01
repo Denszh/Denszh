@@ -29,6 +29,8 @@ jobs:
           DEBUG_LOGGING: "False"
           # code lines
           SHOW_LINES_OF_CODE: "True"
+          # AI coding weekly breakdown (AI vs human lines / cost / model / sessions / insights)
+          SHOW_AI_CODING: "False"
           # repos
           SHOW_LANGUAGE_PER_REPO: "False"
           # chart

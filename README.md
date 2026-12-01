@@ -53,32 +53,6 @@ Sunday                   2737 commits        ███░░░░░░░░�
 🕑︎ Time Zone: Asia/Shanghai
 ```
 
-🤖 **AI Coding This Week** 
-
-```text
-⏱ AI Coding Time: 29 hrs 53 mins (59.11%)
-
-✍️ 15,616 lines written by AI, 74 lines written by hand (99.53% AI-written)
-
-🔤 466,840,429 Input Tokens, 2,827,545 Output Tokens
-
-💵 $342.90 Estimated AI Cost This Week
-
-🧠 61 AI Sessions, 382 AI Prompts
-
-GPT                      7,176 lines         ███████████████░░░░░░░░░░   61.77 % 
-DeepSeek                 3,912 lines         ████████░░░░░░░░░░░░░░░░░   33.67 % 
-Opencode-Cli             530 lines           █░░░░░░░░░░░░░░░░░░░░░░░░   04.56 % 
-Vscode                   0 lines             ░░░░░░░░░░░░░░░░░░░░░░░░░   00.00 % 
-
-🔎 AI Coding Insights:
-🤖 AI-Driven — 99.53% of written lines came from AI
-📝 Concise Prompter — average 265 characters per prompt
-🔁 Iterative Prompter — average 6 prompts per session
-🚀 High AI Trust — 0.56% of changed lines were hand-edited
-```
-
-
  Last Updated on 01/11/2026 19:38:04 UTC
 <!--END_SECTION:waka-->
 
