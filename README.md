@@ -12,33 +12,6 @@ Follow my journey!🛥️
 
 ![Tokscale stats](https://tokscale.ai/api/embed/Denszh/svg?template=graph&color=purple&graph=1&v=202609011526)
 
-## 📊 Token Usage by Model
-
-<!-- USAGE:START -->
-```console
-all time · 13.0B tokens · 83,618 messages
-
-  deepseek-v4-flash             ██████░░░░░░░░░░░░░░    30%     3.9B
-  deepseek-ai/deepseek-v4-flash █████░░░░░░░░░░░░░░░    26%     3.4B
-  mimo-v2.5                     █░░░░░░░░░░░░░░░░░░░     6%   813.4M
-  mimo-v2.5-pro                 █░░░░░░░░░░░░░░░░░░░     5%   614.5M
-  gpt-5.5                       █░░░░░░░░░░░░░░░░░░░     5%   604.0M
-  deepseek-ai/deepseek-v4-pro   █░░░░░░░░░░░░░░░░░░░     4%   520.7M
-  gpt-5.4                       █░░░░░░░░░░░░░░░░░░░     4%   469.7M
-  auto                          █░░░░░░░░░░░░░░░░░░░     3%   408.9M
-  claude-haiku-4-5              █░░░░░░░░░░░░░░░░░░░     3%   347.6M
-  minimax-m3                    ░░░░░░░░░░░░░░░░░░░░     2%   303.9M
-  deepseek-v4-pro               ░░░░░░░░░░░░░░░░░░░░     2%   264.5M
-  minimax-m2.7                  ░░░░░░░░░░░░░░░░░░░░     2%   233.0M
-  m3                            ░░░░░░░░░░░░░░░░░░░░     2%   196.7M
-  gpt-5.6-sol                   ░░░░░░░░░░░░░░░░░░░░     1%   166.8M
-  qwen3.5-plus                  ░░░░░░░░░░░░░░░░░░░░     1%   127.9M
-  codex-auto-review             ░░░░░░░░░░░░░░░░░░░░     1%   111.3M
-  claude-sonnet-4               ░░░░░░░░░░░░░░░░░░░░     1%   109.2M
-  claude-sonnet-4-5             ░░░░░░░░░░░░░░░░░░░░     1%   101.8M
-```
-<!-- USAGE:END -->
-
 <!-- waka-box start -->
  <!-- waka-box end -->
  
