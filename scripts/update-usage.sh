@@ -1,7 +1,7 @@
 #!/bin/bash
 # 刷新 Denszh README 里 tokscale 统计图的版本参数（防 GitHub camo 缓存）
-# 说明: README 的 "Token Usage by Model" 文本块已移除，这里只做图片 URL 的 v= 时间戳更新。
-# 流程: 更新 v 参数 → 有变化才开分支 → push → PR → 自动合并
+# 说明: README 的 "Token Usage by Model" 文本块已移除，这里只负责统计图 URL 的 v= 参数。
+# 流程: 拉取最新 token 数据 → 与上次快照比对 → 有变化才更新 v 参数 → 分支 → PR → 自动合并
 set -euo pipefail
 
 # launchd 环境 PATH 不包含 homebrew，显式设置
@@ -9,6 +9,8 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.bun/bin:/usr/bin:/bin:/usr/
 
 REPO="$HOME/imports/denszh-repo"
 LOG="$HOME/.config/tokscale/readme-update.log"
+TMP_JSON="$HOME/.config/tokscale/readme-models.json"
+LAST_SUM="$HOME/.config/tokscale/readme-models.sum"
 
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" >>"$LOG"; }
 
@@ -18,7 +20,34 @@ cd "$REPO"
 git checkout main >>"$LOG" 2>&1 || true
 git pull --rebase --autostash --quiet 2>>"$LOG" || { log "git pull 失败"; exit 1; }
 
-# 更新图片版本参数（数据变化时 URL 变化 → camo 重新抓取）
+# 1. 生成最新模型统计 JSON
+cd /tmp
+if ! bunx tokscale@latest models --json --group-by model 2>/dev/null > "$TMP_JSON"; then
+    log "生成 models JSON 失败"
+    exit 1
+fi
+
+# 2. 与上次快照比对（去掉无关字段后算摘要）
+SUM=$(python3 - "$TMP_JSON" << 'PYEOF'
+import json, sys, hashlib
+d = json.load(open(sys.argv[1]))
+rows = sorted(
+    (e['model'], e['input'] + e['output'] + e['cacheRead'] + e['cacheWrite'])
+    for e in d['entries']
+)
+payload = json.dumps([rows, d['totalMessages']], sort_keys=True)
+print(hashlib.sha256(payload.encode()).hexdigest())
+PYEOF
+)
+
+if [ -f "$LAST_SUM" ] && [ "$(cat "$LAST_SUM")" = "$SUM" ]; then
+    log "token 数据无变化，跳过"
+    exit 0
+fi
+echo "$SUM" > "$LAST_SUM"
+log "token 数据有变化，刷新图片版本参数"
+
+# 3. 更新 README 里统计图的版本参数（URL 变化 → camo 重新抓取）
 export REPO
 python3 << 'PYEOF'
 import re, os
@@ -30,18 +59,15 @@ new = re.sub(
     r'https://tokscale\.ai/api/embed/Denszh/svg\?[^)\s"]*',
     f'https://tokscale.ai/api/embed/Denszh/svg?template=graph&color=purple&graph=1&v={v}',
     readme, count=1)
-if new != readme:
-    open(path, 'w').write(new)
+open(path, 'w').write(new)
 PYEOF
 
 if git diff --quiet README.md; then
-    log "图片版本参数无变化，跳过"
+    log "README 无变化，跳过"
     exit 0
 fi
 
-log "图片版本参数已更新，提交 PR"
-
-# 提交 + PR + 自动合并
+# 4. 提交 + PR + 自动合并
 BRANCH="update-usage-$(date +%Y%m%d-%H%M)"
 git checkout -b "$BRANCH" >>"$LOG" 2>&1
 git add README.md
